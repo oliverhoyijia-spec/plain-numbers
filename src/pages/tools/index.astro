@@ -1,25 +1,4 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="Tools">
-<div class="kicker">Tools</div><h1>Bond price vs yield</h1>
-<div class="prose">
-<p>Enter a bond and a market yield. Annual coupons.</p>
-<form id="f" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;font-family:Inter;font-size:15px">
-<label>Face value ($)<br><input id="face" type="number" value="1000" min="1" style="width:100%"></label>
-<label>Coupon rate (%)<br><input id="cpn" type="number" value="4" step="0.1" min="0" style="width:100%"></label>
-<label>Years<br><input id="yrs" type="number" value="10" min="1" max="50" style="width:100%"></label>
-<label>Market yield (%)<br><input id="yld" type="number" value="5" step="0.1" min="0" style="width:100%"></label>
-</form>
-<div class="box" aria-live="polite"><h3>Price</h3><div id="out" style="font:600 36px Newsreader,Georgia,serif">—</div><div id="note" class="meta"></div></div>
-<p class="meta" style="font-family:Inter">Educational only, not financial advice.</p>
-</div>
-<script>
-const $=id=>document.getElementById(id);
-function calc(){const F=+$('face').value,c=+$('cpn').value/100,n=Math.round(+$('yrs').value),y=+$('yld').value/100;
-let p=0;for(let t=1;t<=n;t++)p+=F*c/Math.pow(1+y,t);p+=F/Math.pow(1+y,n);
-$('out').textContent='$'+p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-$('note').textContent=p<F?'Below face value: trades at a discount (yield is above coupon).':p>F?'Above face value: trades at a premium (yield is below coupon).':'At face value.';}
-document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
-</script>
-</Base>
+<Base title="Tools"><div class="kicker">Tools</div><h1>Tools</h1><p class="meta">Nothing here yet.</p></Base>
