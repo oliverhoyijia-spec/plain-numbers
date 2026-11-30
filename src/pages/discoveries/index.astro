@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+const mods = await Promise.all(Object.entries(import.meta.glob('./*.md')).map(async ([p,l])=>({url:'/discoveries/'+p.replace('./','').replace('.md','/'),...(await l()).frontmatter})));
+mods.sort((a,b)=>b.date.localeCompare(a.date));
+---
+<Base title="Discoveries">
+<div class="kicker">Discoveries</div><h1>Discoveries</h1>
+<ul class="list">{mods.map(m=><li><a href={m.url}>{m.title}</a><div class="meta">{m.date} · {m.read}</div><p style="margin:6px 0 0;color:var(--mute)">{m.summary}</p></li>)}</ul>
+</Base>
