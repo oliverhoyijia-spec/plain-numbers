@@ -1,0 +1,14 @@
+---
+import Base from './Base.astro';
+const { frontmatter: f } = Astro.props;
+---
+<Base title={f.title} description={f.summary}>
+<article class="prose">
+<div class="kicker">{f.kind} · {f.read}</div>
+<h1>{f.title}</h1>
+<p class="meta" style="font-family:Inter;font-size:14px">by OHY · {f.date}{f.checked ? ` · Last checked ${f.checked}` : ''}</p>
+<slot/>
+{f.sources && <div class="box"><h3>Sources</h3><ul>{f.sources.map((s)=><li>{s}</li>)}</ul></div>}
+<p class="meta" style="font-family:Inter;font-size:14px">Spotted a mistake? <a href="/corrections/">See the corrections log</a>. Not financial advice.</p>
+</article>
+</Base>
