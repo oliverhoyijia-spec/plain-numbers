@@ -2,7 +2,7 @@
 layout: ../../layouts/Post.astro
 title: Is the market bouncing back?
 kind: Blog
-read: 3 min read
+read: 1 min read
 date: "2026-12-01"
 summary: Double bottom on the NASDAQ and what it may mean.
 ---
